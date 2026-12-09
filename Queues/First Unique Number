@@ -1,0 +1,31 @@
+//You have a queue of integers. You need to retrieve the first unique integer in the queue.
+
+#include <bits/stdc++.h>
+using namespace std;
+class FirstUnique {
+    queue<int>q;
+    unordered_map<int,int>count;
+public:
+    FirstUnique(vector<int>& nums) {
+        for(int num : nums){
+            add(num);
+        }
+        
+    }
+    
+    int showFirstUnique() {
+        while(!q.empty() && count[q.front()] > 1){
+            q.pop();
+        }
+        return q.empty() ? -1 : q.front();
+        
+    }
+    
+    void add(int value) {
+        count[value]++;
+        if(count[value] == 1){
+            q.push(value);
+        }
+        
+    }
+};
